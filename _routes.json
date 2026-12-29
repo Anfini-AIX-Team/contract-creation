@@ -2,9 +2,7 @@
   "version": 1,
   "include": [
     "/",
-    "/index.html",
-    "/_assistant",
-    "/_assistant/*"
+    "/index.html"
   ],
   "exclude": []
 }

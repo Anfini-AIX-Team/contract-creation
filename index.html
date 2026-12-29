@@ -252,6 +252,73 @@
   .modal-status{font-size:12px;text-align:center;min-height:18px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:4px}
   .modal-close-btn{position:absolute;top:20px;right:20px;background:none;border:none;cursor:pointer;color:var(--text-muted);padding:4px;display:flex}
   .modal-close-btn:hover{color:var(--text-primary)}
+  .header-links{display:contents}
+  /* 作成画面は幅820px以下で縦に積むので、中ではなく main ごと動かす（固定のままだと下が切れる） */
+  @media(max-width:820px){main#app.fill{display:block;overflow-y:auto}.make-workarea{scrollbar-gutter:auto}}
+  @media(max-width:720px){
+    :root{--gutter:0px}
+    body{height:100dvh}
+    .app-header{flex-wrap:wrap;height:auto;padding:10px 16px 0;gap:8px 12px}
+    .app-header .app-title{margin-right:0}
+    .app-header .header-center{display:none}
+    .app-header .header-right > button{height:32px!important}
+    .app-header .header-right{display:contents}
+    #authStatusText{margin-left:auto;white-space:nowrap}
+    .header-links{order:9;flex:0 0 100%;display:flex;align-items:center;justify-content:space-between;gap:4px;height:44px;overflow-x:auto}
+    .header-links .link-btn{flex:none;height:44px;padding:0 6px;font-size:13px;white-space:nowrap}
+    .header-links .link-btn svg{display:none}
+    .dash-top{padding:14px 16px 0}
+    .wrap{padding:14px 16px 80px}
+    h1{font-size:20px}
+    .page-head{flex-wrap:wrap;align-items:center;gap:10px}
+    .page-head h1{white-space:nowrap}
+    .card{padding:16px!important}
+    .btn{white-space:nowrap;padding:8px 14px;font-size:14px}
+    .btn.sm{padding:6px 10px}
+    .link-btn,.unshare-btn{min-height:32px}
+    .icon-btn{min-width:32px;min-height:32px}
+    input[type=text],select,textarea,.modal input{font-size:16px!important}
+    .make-shell{padding:14px 16px 0}
+    .make-sidebar{border:1px solid var(--line);border-radius:var(--radius)}
+    .make-workarea{padding:16px 0 80px}
+    .make-start{padding:20px 0!important}
+    .make-start .card{width:100%!important}
+    .split{align-items:stretch}
+    .split > .field{margin-bottom:0}
+    #makePreviewPane{position:static!important;margin-top:16px}
+    .make-split{align-items:stretch}
+    #formBox label.lbl .btn{min-height:32px;padding:0 8px!important}
+    .var-pane{min-width:0!important;margin:16px 0 0!important}
+    .pane-head{flex-wrap:wrap;padding:10px 12px}
+    .pane-head .t{white-space:nowrap}
+    .pane-head .top-spacer{display:none}
+    .pane-head .mask-toggle{order:3;flex:0 0 100%}
+    .pane-head .mask-toggle button{flex:1;justify-content:center;height:32px;padding:0 4px;white-space:nowrap}
+    #autoDetectBtn{margin-left:auto!important}
+    #groupActions{order:3;flex:0 0 100%;flex-wrap:wrap;margin:0!important}
+    #groupActions:empty{display:none}
+    .docx-preview{padding:16px}
+    .docx-preview td,.docx-preview th{min-width:72px}
+    .var-item .prop-row input{min-width:0}
+    .tpl-item{flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:12px}
+    .tpl-item .tpl-meta{flex:1 1 calc(100% - 52px);min-width:0;overflow-wrap:anywhere}
+    .tpl-item .pill{margin-right:auto}
+    .toast{left:16px;right:16px;bottom:16px;width:max-content;max-width:calc(100% - 32px);margin:0 auto;transform:none}
+    .toast.show{transform:translateY(-4px)}
+    .save-fab{right:16px;bottom:16px}
+    .save-fab-status,.save-fab-btn{white-space:nowrap}
+    .backdrop,.modal-overlay{padding:16px}
+    .backdrop{grid-template-columns:minmax(0,1fr)}
+    .backdrop .modal{justify-self:center}
+    .modal{padding:20px 16px;max-height:calc(100dvh - 32px);overflow-wrap:anywhere}
+    /* 入力済みの長い値は、画面に出る前に高さを測るため1行に縮む。中身に合わせて伸ばす */
+    @supports(field-sizing:content){textarea.val-input{field-sizing:content;height:auto!important}}
+    .modal-head,.modal-body{padding:0!important}
+    .modal-head{padding-bottom:12px!important}
+    .modal > .row.end{padding:16px 0 0!important}
+    .modal-foot{flex-wrap:wrap;bottom:-20px;margin:0 -16px -20px;padding:16px}
+    .modal-close-btn{top:12px;right:12px;width:32px;height:32px;align-items:center;justify-content:center}
+  }
 </style>
 </head>
 <body>
@@ -264,10 +331,12 @@
   </div>
   <div class="header-center" id="headerCenterSlot"></div>
   <div class="header-right" id="headerRightSlot">
+    <div class="header-links">
     <button class="link-btn" onclick="go('history')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>生成履歴</button>
     <button class="link-btn" onclick="go('templates')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>フォーマット管理</button>
     <button class="link-btn" onclick="go('companyProfile')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg>自社情報</button>
     <button class="link-btn" onclick="go('aiSettings')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>AI設定</button>
+    </div>
     <span id="authStatusText" style="font-size:12px;color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;"></span>
     <button onclick="AuthGate.show()" style="height:28px;box-sizing:border-box;background:none;border:1px solid var(--border);border-radius:6px;padding:0 10px;font-size:11px;cursor:pointer;color:var(--text-secondary);display:inline-flex;align-items:center;">変更</button>
   </div>
@@ -684,7 +753,7 @@ function renderMakeWorkarea(){
   const m=state.make;
   if(!m || !m.template){
     box.innerHTML=`
-      <div style="padding:60px 20px;text-align:center">
+      <div class="make-start" style="padding:60px 20px;text-align:center">
         <h2 style="margin:0 0 6px;font-size:19px">契約書を作成</h2>
         <p class="hint" style="margin:0 0 26px">まずは作り方を選んでください。</p>
         <div class="row" style="justify-content:center;gap:16px;flex-wrap:wrap;align-items:stretch">
@@ -1379,7 +1448,7 @@ function buildMaskArea(){
         <div id="previewBody" class="${d.fileType==='docx'?'docx-preview':'xlsx-preview'}"></div>
       </div>
       <div class="h-resizer" id="tplPreviewResizer"></div>
-      <div style="flex:1;min-width:280px;margin-left:14px">
+      <div class="var-pane" style="flex:1;min-width:280px;margin-left:14px">
         <div class="pane-head" style="border:1px solid var(--line);border-radius:12px 12px 0 0;background:#F9FAFB">
           <span class="t">変数リスト（<span id="varCount">0</span>）</span>
           <div style="flex:1"></div>

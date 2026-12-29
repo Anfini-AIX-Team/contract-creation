@@ -707,7 +707,7 @@ function renderMakeWorkarea(){
   const showPreview=!!m.showPreview;
   box.innerHTML=`
     <div>
-      <button type="button" id="backToPickerBtn" class="link-btn" style="margin:0 0 8px 8px;padding:0">← 別の作り方を選ぶ</button>
+      <button type="button" id="backToPickerBtn" class="link-btn" style="margin:0 0 8px 8px;padding:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px;margin-right:4px"><path d="m15 18-6-6 6-6"/></svg>別の作り方を選ぶ</button>
       <h2 style="margin:0 0 10px 8px;font-size:18px">${esc(t.name)}</h2>
       <div class="row" style="gap:8px">
         <span class="pill">${t.fileType==='docx'?'.docx':'.xlsx'}</span>
@@ -1027,7 +1027,7 @@ function viewTemplates(app){
         <button class="btn ghost" id="exportTplBtn" title="全フォーマットをJSONで書き出す">${icon('download',15)} エクスポート</button>
         <button class="btn ghost" id="importTplBtn" title="JSONファイルから取り込む">${icon('uploadArrow',15)} インポート</button>
         <input type="file" id="importTplInput" accept=".json,application/json" style="display:none">
-        <button class="btn" onclick="startTemplateNew()">＋ 新規フォーマット</button>
+        <button class="btn" onclick="startTemplateNew()"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="M12 5v14"/><path d="M5 12h14"/></svg>新規フォーマット</button>
       </div>
     </div>
     <div class="grid" id="tplList"></div>`;
@@ -2101,8 +2101,8 @@ function showTableEditToolbar(cellEl){
     <button class="btn ghost sm" data-act="rowBelow">${icon('arrowDown',13)} 下に行を追加</button>
     <button class="btn danger sm" data-act="rowDel">${icon('trash',13)} この行を削除</button>
     <div class="table-edit-toolbar-sep"></div>
-    <button class="btn ghost sm" data-act="colLeft">← 左に列を追加</button>
-    <button class="btn ghost sm" data-act="colRight">→ 右に列を追加</button>
+    <button class="btn ghost sm" data-act="colLeft"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>左に列を追加</button>
+    <button class="btn ghost sm" data-act="colRight"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>右に列を追加</button>
     <button class="btn danger sm" data-act="colDel">${icon('trash',13)} この列を削除</button>`;
   document.body.appendChild(box);
   box.querySelector('[data-act=rowAbove]').onclick=()=>{ removeTableEditToolbar(); addTableRow(cellEl.closest('tr'), false); };
@@ -3547,7 +3547,7 @@ function buildRowGroupCard(m, g){
   card.innerHTML=`<h3 style="font-size:15px;margin:0 0 4px">${esc(g.label)}（${entries.length}件）</h3>
     <div class="hint" style="margin:0 0 6px">件数に応じて行を追加・削除できます。▲▼で順番を入れ替えられます。</div>
     <div id="rg_${g.id}"></div>
-    <div class="row" style="margin-top:6px"><button class="btn ghost sm" id="rgAdd_${g.id}">＋ 追加</button></div>`;
+    <div class="row" style="margin-top:6px"><button class="btn ghost sm" id="rgAdd_${g.id}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px"><path d="M12 5v14"/><path d="M5 12h14"/></svg>追加</button></div>`;
   const list=card.querySelector(`#rg_${g.id}`);
   entries.forEach((entry,idx)=>{
     const row=document.createElement('div'); row.style.cssText='margin-bottom:8px;padding:8px;border:1px solid var(--line);border-radius:10px;position:relative';

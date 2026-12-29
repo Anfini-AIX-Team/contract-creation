@@ -19,8 +19,6 @@ function themeMix(c, t) {
   return '#' + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * (1 - k) + to * k).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
 export async function onRequest(context) {
-  // AI Assistant の取り次ぎの画面には色の置き換えをかけない
-  if (new URL(context.request.url).pathname.startsWith('/_assistant')) return context.next();
   const res = await context.next();
   if (!res.body || !/text\/html/.test(res.headers.get('content-type') || '')) return res;
   const color = await themeColor(context.env);

@@ -9,6 +9,10 @@
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pizzip@3.2.0/dist/pizzip.min.js"></script>
 <style>
+  /* チェックはほかのアプリと同じ形（テーマ色・角丸4px・白い印） */
+  input[type="checkbox"] { appearance: none; -webkit-appearance: none; flex: none; width: 16px; height: 16px; min-width: 16px; margin: 0; padding: 0; border: 1.5px solid #9CA3AF; border-radius: 4px; background: #fff center / 12px 12px no-repeat; vertical-align: -3px; cursor: pointer; }
+  input[type="checkbox"]:checked { border-color: var(--accent); background-color: var(--accent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5l10 -10'/%3E%3C/svg%3E"); }
+  input[type="checkbox"]:disabled { opacity: .5; cursor: default; }
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;600;700&display=swap');
   :root{
     --bg:#F7F8FA; --surface:#ffffff; --ink:#111827; --muted:#6B7280;

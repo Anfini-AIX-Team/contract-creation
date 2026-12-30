@@ -497,7 +497,7 @@ async function callAI(action, payload){
     body: JSON.stringify({ action, payload: fullPayload, password: _gasPassword })
   });
   const data = await res.json();
-  if(data.error) throw new Error('AIエラー: '+data.error);
+  if(data.error) throw new Error('AIエラー：'+data.error);
   return data;
 }
 /* ============================================================
@@ -1174,7 +1174,7 @@ async function importTemplates(file){
     saveTemplates();
     viewTemplates(document.getElementById('app'));
     toast(`${added}件のフォーマットを取り込みました`);
-  }catch(e){ toast('インポートに失敗しました: '+e.message, true); }
+  }catch(e){ toast('インポートに失敗しました：'+e.message, true); }
 }
 /* ============================================================
    画面：生成履歴
@@ -1214,7 +1214,7 @@ function viewHistory(app){
           else await generateXlsx(t, h.values, h.filename);
           loading(false);
           toast('再出力しました');
-        }catch(err){ loading(false); toast('再出力に失敗しました: '+err.message, true); }
+        }catch(err){ loading(false); toast('再出力に失敗しました：'+err.message, true); }
       };
     }
     d.querySelector('.delBtn').onclick=(e)=>{
@@ -1324,8 +1324,8 @@ async function startTemplateEdit(id){
     }
     loading(false);
     go('templateNew');
-    if(orphanedCount) toast(`注意: ${orphanedCount}件の項目で繰り返し行の情報が失われていたため、通常項目として復元しました。必要であれば再度グループ化してください。`, true);
-  }catch(e){ loading(false); toast('読み込みに失敗しました: '+e.message, true); }
+    if(orphanedCount) toast(`注意：${orphanedCount}件の項目で繰り返し行の情報が失われていたため、通常項目として復元しました。必要であれば再度グループ化してください。`, true);
+  }catch(e){ loading(false); toast('読み込みに失敗しました：'+e.message, true); }
 }
 function viewTemplateNew(app){
   const d=state.draft;
@@ -1427,7 +1427,7 @@ async function handleTemplateFile(file){
     const ua=document.getElementById('uploadArea'); if(ua) ua.style.display='none';
     markDraftDirty();
     buildMaskArea();
-  }catch(e){ loading(false); toast('ファイルの読み込みに失敗しました: '+e.message, true); }
+  }catch(e){ loading(false); toast('ファイルの読み込みに失敗しました：'+e.message, true); }
 }
 function buildMaskArea(){
   const d=state.draft;
@@ -1881,10 +1881,10 @@ async function addTableRow_(trEl, insertBelow){
     });
     loading(false);
     markDraftDirty();
-    if(droppedNames.length) toast('注意: '+droppedNames.join('、')+' が無効になりました。再度マスクしてください。', true);
+    if(droppedNames.length) toast('注意：'+droppedNames.join('、')+' が無効になりました。再度マスクしてください。', true);
     else toast('行を追加しました');
     buildMaskArea();
-  }catch(e){ loading(false); toast('行の追加に失敗しました: '+e.message, true); }
+  }catch(e){ loading(false); toast('行の追加に失敗しました：'+e.message, true); }
 }
 /* ---- 表の行を削除する（最低1行は残す） ---- */
 async function deleteTableRow(trEl){
@@ -1914,10 +1914,10 @@ async function deleteTableRow_(trEl){
     });
     loading(false);
     markDraftDirty();
-    if(droppedNames.length) toast('注意: '+droppedNames.join('、')+' が削除した行に含まれていたため無効になりました。', true);
+    if(droppedNames.length) toast('注意：'+droppedNames.join('、')+' が削除した行に含まれていたため無効になりました。', true);
     else toast('行を削除しました');
     buildMaskArea();
-  }catch(e){ loading(false); toast('行の削除に失敗しました: '+e.message, true); }
+  }catch(e){ loading(false); toast('行の削除に失敗しました：'+e.message, true); }
 }
 /* ---- 表の列を複製して左/右に追加する ---- */
 async function addTableColumn(tdEl, insertRight){
@@ -1965,10 +1965,10 @@ async function addTableColumn_(tdEl, insertRight){
     });
     loading(false);
     markDraftDirty();
-    if(droppedNames.length) toast('注意: '+droppedNames.join('、')+' が無効になりました。再度マスクしてください。', true);
+    if(droppedNames.length) toast('注意：'+droppedNames.join('、')+' が無効になりました。再度マスクしてください。', true);
     else toast('列を追加しました');
     buildMaskArea();
-  }catch(e){ loading(false); toast('列の追加に失敗しました: '+e.message, true); }
+  }catch(e){ loading(false); toast('列の追加に失敗しました：'+e.message, true); }
 }
 /* ---- 表の列を削除する（最低1列は残す） ---- */
 async function deleteTableColumn(tdEl){
@@ -2013,10 +2013,10 @@ async function deleteTableColumn_(tdEl){
     });
     loading(false);
     markDraftDirty();
-    if(droppedNames.length) toast('注意: '+droppedNames.join('、')+' が削除した列に含まれていたため無効になりました。', true);
+    if(droppedNames.length) toast('注意：'+droppedNames.join('、')+' が削除した列に含まれていたため無効になりました。', true);
     else toast('列を削除しました');
     buildMaskArea();
-  }catch(e){ loading(false); toast('列の削除に失敗しました: '+e.message, true); }
+  }catch(e){ loading(false); toast('列の削除に失敗しました：'+e.message, true); }
 }
 // 文言修正用の複数行対応テキスト編集モーダル（ネイティブのprompt()は改行を入力できないため）。
 // OKで新しい文字列、キャンセル/未変更でnullを返す。
@@ -2155,10 +2155,10 @@ async function editParagraphText_(pEl){
     const droppedNames=reconcileVarPositions(d, oldPositions, [changeRange], mapNew);
     loading(false);
     markDraftDirty();
-    if(droppedNames.length) toast('注意: '+droppedNames.join('、')+' が無効になりました。再度マスクしてください。', true);
+    if(droppedNames.length) toast('注意：'+droppedNames.join('、')+' が無効になりました。再度マスクしてください。', true);
     else toast('文言を修正しました');
     buildMaskArea();
-  }catch(e){ loading(false); toast('修正に失敗しました: '+e.message, true); }
+  }catch(e){ loading(false); toast('修正に失敗しました：'+e.message, true); }
 }
 /* ---- 編集モード：表のセルをクリックしたときに出す、行/列の追加・削除ツールバー ---- */
 function showTableEditToolbar(cellEl){
@@ -2307,10 +2307,10 @@ async function createRowGroup_(memberKeys){
     d.groupSelection=[];
     markDraftDirty();
     loading(false);
-    if(dropped.length) toast('注意: '+dropped.join('、')+' が例示行の削除に伴い無効になりました。再度マスクしてください。', true);
+    if(dropped.length) toast('注意：'+dropped.join('、')+' が例示行の削除に伴い無効になりました。再度マスクしてください。', true);
     else toast('繰り返し行を設定しました');
     buildMaskArea();
-  }catch(e){ loading(false); toast('設定に失敗しました: '+e.message, true); }
+  }catch(e){ loading(false); toast('設定に失敗しました：'+e.message, true); }
 }
 /* ---- xlsx マスク ---- */
 function renderXlsxPreview(body){
@@ -2584,7 +2584,7 @@ function buildVarItemEl(d, v, nameCounts){
     : '';
   item.innerHTML=`
     <div class="var-item-body">
-      <div class="orig">元テキスト:${loc} <b>${esc(v.originalText.slice(0,60))}</b></div>
+      <div class="orig">元テキスト：${loc} <b>${esc(v.originalText.slice(0,60))}</b></div>
       <div class="prop-row">
         <input type="text" placeholder="項目名（例：甲の会社名）" value="${esc(v.propName)}">
         <button class="icon-btn" title="削除">${icon('trash',15)}</button>
@@ -2620,9 +2620,9 @@ function buildGroupCardEl(d, g, nameCounts){
   head.innerHTML=`
     <div class="orig" style="cursor:pointer;display:flex;align-items:center;gap:6px">
       <span class="grp-toggle" style="display:inline-flex;transition:transform .15s;transform:rotate(${expanded?90:0}deg)">${icon('chevronRight',14)}</span>
-      繰り返し行: <b>${esc(g.label||'')}</b>
+      繰り返し行：<b>${esc(g.label||'')}</b>
     </div>
-    <div class="hint" style="margin:2px 0 8px">対象項目: ${esc(g.memberPropNames.join(' / '))}（${members.length}項目）</div>
+    <div class="hint" style="margin:2px 0 8px">対象項目：${esc(g.memberPropNames.join(' / '))}（${members.length}項目）</div>
     <div class="grp-members" style="${expanded?'':'display:none'}"></div>
     <div class="row end" style="margin:0"><button class="btn ghost sm grp-ungroup">グループ解除</button></div>`;
   card.appendChild(head);
@@ -2651,7 +2651,7 @@ function buildGroupCardEl(d, g, nameCounts){
       const checked=(d.groupSelection||[]).includes(v.key);
       row.innerHTML=`
         <div style="flex:1">
-          <div class="orig">元テキスト: <b>${esc(v.originalText.slice(0,60))}</b></div>
+          <div class="orig">元テキスト：<b>${esc(v.originalText.slice(0,60))}</b></div>
           <div class="prop-row"><input type="text" value="${esc(v.propName)}" placeholder="項目名"></div>
           ${shareHint}
         </div>
@@ -2693,7 +2693,7 @@ function renderGroupToolbar(){
     html+=`<button class="btn sm ghost" id="mkSharedBtn" title="選択項目を同じ値として結合">${icon('link',14)} 同じ値として結合</button>`;
   }
   if(canRowGroup){
-    html+=`<button class="btn sm accent" id="mkRowGroupBtn" title="選択項目: ${esc(selVars.map(v=>v.propName).join(' → '))}">行グループとして設定</button>`;
+    html+=`<button class="btn sm accent" id="mkRowGroupBtn" title="選択項目：${esc(selVars.map(v=>v.propName).join(' → '))}">行グループとして設定</button>`;
   }
   box.innerHTML=html+`<button class="btn sm ghost" id="clearSelBtn" title="選択をすべて解除">${icon('x',14)} 選択解除（${sel.length}）</button>`;
   const sb=document.getElementById('mkSharedBtn');
@@ -2768,7 +2768,7 @@ function refreshMaskTitles(){
       if(td.classList.contains('picked')){
         const v=d.variables.find(x=>x.sheet===td.dataset.sheet && x.addr===td.dataset.addr);
         td.removeAttribute('title');
-        td.dataset.tip = (v && v.propName) ? `項目名: ${v.propName}` : '項目名未設定';
+        td.dataset.tip = (v && v.propName) ? `項目名：${v.propName}` : '項目名未設定';
       }else{
         delete td.dataset.tip;
         td.title = td.textContent;
@@ -2838,7 +2838,7 @@ async function aiAutoMask(){
       loading(false);
       addAutoDetectedXlsxVars(variables||[]);
     }
-  }catch(e){ loading(false); toast('自動マスクに失敗しました: '+e.message, true); }
+  }catch(e){ loading(false); toast('自動マスクに失敗しました：'+e.message, true); }
 }
 // docx：AIが返した{text, propName}を、本文中の出現位置に順番に割り当ててマスク化する
 function addAutoDetectedDocxVars(list, full){
@@ -3068,7 +3068,7 @@ function viewAiNewFormat(app){
                 <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>
               </div>
               <div>クリックまたはドラッグ＆ドロップで画像を添付</div>
-              <div class="hint" id="aiNewImgName">${d.image?('選択中: '+esc(d.image.name)):'メッセージのスクリーンショットを添付できます。'}</div>
+              <div class="hint" id="aiNewImgName">${d.image?('選択中：'+esc(d.image.name)):'メッセージのスクリーンショットを添付できます。'}</div>
               <div id="aiNewImgThumb">${d.image?`<div class="thumb-preview"><img src="data:${d.image.mime};base64,${d.image.base64}" alt="プレビュー"></div>`:''}</div>
             </div>
             <input type="file" id="aiNewImgInput" accept="image/*" style="display:none">
@@ -3121,7 +3121,7 @@ function viewAiNewFormat(app){
     if(!/^image\//.test(f.type)){ toast('画像ファイルを選んでください', true); return; }
     const base64Str=await fileToBase64(f);
     d.image={ name:f.name, mime:f.type, base64:base64Str };
-    const nameEl=document.getElementById('aiNewImgName'); if(nameEl) nameEl.textContent='選択中: '+f.name;
+    const nameEl=document.getElementById('aiNewImgName'); if(nameEl) nameEl.textContent='選択中：'+f.name;
     const thumb=document.getElementById('aiNewImgThumb');
     if(thumb) thumb.innerHTML=`<div class="thumb-preview"><img src="data:${f.type};base64,${base64Str}" alt="プレビュー"></div>`;
   };
@@ -3245,7 +3245,7 @@ async function runAiNewFlow(){
     renderSideTplList();
     renderMakeWorkarea();
     toast('AIによる自動作成が完了しました。'+(prunedCount?`情報ソースに記載のない${prunedCount}件は可変部分にしませんでした。`:'')+'内容をご確認ください。');
-  }catch(e){ loading(false); toast('自動作成に失敗しました: '+e.message, true); }
+  }catch(e){ loading(false); toast('自動作成に失敗しました：'+e.message, true); }
 }
 // 出力完了後、AIで自動作成した（まだ保存されていない）フォーマットを、次回以降も使えるように
 // 保存するかどうかを確認する。「保存しない」を選んでも、そのセッション中は再度聞かれない。
@@ -3305,7 +3305,7 @@ function renderAutoBox(){
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--muted)"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="9" cy="9" r="2"></circle><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"></path></svg>
           </div>
           <div>クリックまたはドラッグ＆ドロップで画像を添付</div>
-          <div class="hint" id="imgName">${m.image?('選択中: '+esc(m.image.name)):'メッセージのスクリーンショットを添付できます。'}</div>
+          <div class="hint" id="imgName">${m.image?('選択中：'+esc(m.image.name)):'メッセージのスクリーンショットを添付できます。'}</div>
           <div id="thumbContainer">${imgPreviewHtml}</div>
         </div>
         <input type="file" id="srcImg" accept="image/*" style="display:none">
@@ -3323,7 +3323,7 @@ function renderAutoBox(){
     if(!/^image\//.test(f.type)){ toast('画像ファイルを選んでください', true); return; }
     const base64Str = await fileToBase64(f);
     m.image={ name:f.name, mime:f.type, base64:base64Str };
-    document.getElementById('imgName').textContent='選択中: '+f.name;
+    document.getElementById('imgName').textContent='選択中：'+f.name;
     
     // サムネイルを動的に差し替え
     const container = document.getElementById('thumbContainer');
@@ -3559,7 +3559,7 @@ async function openCompanyLookupModal(companyPropName){
     const result=await callAI('lookupCompany', { companyName });
     renderCompanyLookupResult(companyPropName, companyName, result);
   }catch(e){
-    document.getElementById('companyLookupBody').innerHTML=`<div class="warnbox">検索に失敗しました: ${esc(e.message)}</div>`;
+    document.getElementById('companyLookupBody').innerHTML=`<div class="warnbox">検索に失敗しました：${esc(e.message)}</div>`;
   }
 }
 function renderCompanyLookupResult(companyPropName, companyName, result){
@@ -3579,9 +3579,9 @@ function renderCompanyLookupResult(companyPropName, companyName, result){
     card.style.cssText='border:1px solid var(--line);border-radius:10px;padding:12px';
     card.innerHTML=`
       <div style="font-weight:600;margin-bottom:4px">${esc(c.name||companyName)}</div>
-      <div style="font-size:13px;color:var(--text-secondary);margin-bottom:2px">住所: ${esc(c.address||'（不明）')}</div>
-      <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">代表者: ${esc(c.representative||'（不明）')}</div>
-      ${c.sourceUrl?`<div style="font-size:12px;margin-bottom:8px">出典: <a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceTitle||c.sourceUrl)}</a></div>`:''}
+      <div style="font-size:13px;color:var(--text-secondary);margin-bottom:2px">住所：${esc(c.address||'（不明）')}</div>
+      <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">代表者：${esc(c.representative||'（不明）')}</div>
+      ${c.sourceUrl?`<div style="font-size:12px;margin-bottom:8px">出典：<a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceTitle||c.sourceUrl)}</a></div>`:''}
       <button class="btn sm accent" data-apply="${i}">この内容を反映する</button>`;
     card.querySelector('[data-apply]').onclick=()=>applyCompanyCandidate(companyPropName, c);
     list.appendChild(card);
@@ -3783,7 +3783,7 @@ function collectEmptyVariableLabels(t, m){
     const entries=(m.values.__groups && m.values.__groups[g.id])||[];
     entries.forEach((entry,idx)=>{
       g.memberPropNames.forEach(p=>{
-        if(!entry[p]) labels.push(`${g.label} ${idx+1}件目: ${p}`);
+        if(!entry[p]) labels.push(`${g.label} ${idx+1}件目：${p}`);
       });
     });
   });
@@ -3822,7 +3822,7 @@ function openConfirm(){
     const missing=collectEmptyVariableLabels(t, m);
     if(missing.length){
       const proceed=confirm(
-        '入力されていない変数があります:\n\n'
+        '入力されていない変数があります：\n\n'
         + missing.join('\n')
         + '\n\nこのまま出力してもよろしいですか？'
       );
@@ -3876,7 +3876,7 @@ async function generateOutput(filename){
     if(state.history.length > 200) state.history.length = 200; // 肥大化防止
     saveHistory();
     toast('契約書を出力しました');
-  }catch(e){ loading(false); toast('生成エラー: '+e.message, true); }
+  }catch(e){ loading(false); toast('生成エラー：'+e.message, true); }
 }
 /* 文書内の絶対区間[start,end)を、現在のrunsに基づいて実際のDOMノード参照に解決する
    （置換を後回しにできるよう、ノードそのものを保持しておく） */
@@ -3996,7 +3996,7 @@ async function generateDocx(t, values, filename){
   zip.file('word/document.xml', out);
   const blob=zip.generate({ type:'blob', mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
   download(blob, `${filename}.docx`);
-  if(missing.length) toast('一部の項目が本文中に見つかりませんでした: '+missing.join(', '), true);
+  if(missing.length) toast('一部の項目が本文中に見つかりませんでした：'+missing.join(', '), true);
 }
 function setT(node, text){ node.textContent=text; node.setAttribute('xml:space','preserve'); }
 /* 値に改行(\n)が含まれる場合、そのままではWord上で改行として表示されないため、
@@ -4141,7 +4141,7 @@ window.addEventListener('DOMContentLoaded', () => AuthGate.init());
   if(typeof XLSX==='undefined')    miss.push('SheetJS/XLSX（Excel処理）');
   if(typeof PizZip==='undefined')  miss.push('PizZip（Word生成）');
   if(miss.length){
-    setTimeout(()=>toast('ライブラリの読み込みに失敗: '+miss.join(' / ')+'（ネット接続やCDNのブロックをご確認ください）', true), 400);
+    setTimeout(()=>toast('ライブラリの読み込みに失敗：'+miss.join(' / ')+'（ネット接続やCDNのブロックをご確認ください）', true), 400);
   }
 })();
 go('home');

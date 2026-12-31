@@ -740,7 +740,7 @@ function renderSideTplList(){
   const list=document.getElementById('sideTplList');
   if(!list) return;
   if(!state.templates.length){
-    list.innerHTML='<div class="empty" style="padding:20px 10px;font-size:13px">まだフォーマットがありません。<br>「フォーマット管理」から追加してください。</div>';
+    list.innerHTML='<div class="empty" style="padding:20px 10px;font-size:13px">フォーマットはありません</div>';
     return;
   }
   list.innerHTML='';
@@ -1124,7 +1124,7 @@ function viewTemplates(app){
   document.getElementById('importTplBtn').onclick=()=>importInput.click();
   importInput.onchange=e=>{ if(e.target.files[0]) importTemplates(e.target.files[0]); e.target.value=''; };
   const list=document.getElementById('tplList');
-  if(!state.templates.length){ list.innerHTML='<div class="empty">まだフォーマットがありません。</div>'; return; }
+  if(!state.templates.length){ list.innerHTML='<div class="empty">フォーマットはありません</div>'; return; }
   state.templates.forEach(t=>{
     const d=document.createElement('div'); d.className='tpl-item';
     d.innerHTML=`

@@ -20,7 +20,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     --bg:#F7F8FA; --surface:#ffffff; --ink:#111827; --muted:#6B7280;
     --line:#E4E7EC; --brand:#2586EB; --brand-ink:#1C65B0; --brand-soft:#E9F3FD;
     --accent:#2586EB; --accent-soft:#E9F3FD; --mask:#FEF3C7; --mask-line:#D9A441;
-    --danger:#EF4444; --radius:10px; --shadow:0 1px 4px rgba(17,24,39,.07),0 8px 24px rgba(17,24,39,.05);
+    --danger:#D6363C; --radius:12px; --shadow:none; --pop:0 12px 32px rgba(17,24,39,.18); --soft:#F3F4F6;
     --text-muted:#9CA3AF; --tag-bg:#F3F4F6; --success:#10B981;
     --gutter:28px; --header-h:65px;
     /* ---- 共通UIコンポーネント雛形と揃えたエイリアス（値は既存と同一） ---- */
@@ -30,7 +30,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   html,body{height:100%}
   body{
     margin:0; background:var(--bg); color:var(--ink);
-    font-family:'Noto Sans JP','Inter',"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:'Hiragino Sans','Hiragino Kaku Gothic ProN','Hiragino Kaku Gothic Pro','Noto Sans JP','Inter',sans-serif;
     line-height:1.6; -webkit-font-smoothing:antialiased; font-size:14px;
     display:flex; flex-direction:column; overflow:hidden;
   }
@@ -44,68 +44,51 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .app-header .logo-badge{width:36px;height:36px;background:var(--accent);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;flex:none}
   .app-header .logo-badge svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
   .app-header .app-title{font-size:16px;font-weight:600;color:var(--text-primary);margin:0 20px 0 0;white-space:nowrap;line-height:1}
-  .app-header .header-center{display:flex;align-items:center;height:36px;gap:4px}
+  .app-header .header-center{display:none}
   .app-header .header-right{margin-left:auto;display:flex;align-items:center;height:36px;gap:12px}
-  .link-btn{background:none;border:none;color:var(--muted);font-size:14px;cursor:pointer;padding:8px 14px;border-radius:8px;font-family:inherit;font-weight:600}
+  .link-btn{background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;padding:0 10px;height:32px;border-radius:8px;font-family:inherit;font-weight:600;display:inline-flex;align-items:center;gap:4px}
   .link-btn:hover{background:var(--brand-soft);color:var(--brand-ink)}
   /* main#app：ダッシュボード（home）は高さ固定で内部スクロール、それ以外は通常ページスクロール */
   main#app{flex:1; min-height:0; overflow-y:auto}
   main#app.fill{overflow:hidden; display:flex; flex-direction:column}
-  .dash-top{flex:none; padding:16px calc(var(--gutter) + 16px) 0 calc(var(--gutter) + 16px)}
-  .wrap{width:100%; margin:0; padding:var(--gutter) calc(var(--gutter) + 16px) 80px calc(var(--gutter) + 16px)}
+  .dash-top{flex:none;padding:14px 28px 0}
+  .wrap{width:100%;max-width:1448px;margin:0 auto;padding:20px 28px 80px}
   .crumbs{color:var(--muted); font-size:13px; margin-bottom:18px}
   .crumbs b{color:var(--ink)}
-  h1{font-size:26px; margin:0; letter-spacing:.01em}
+  h1{font-size:18px;font-weight:600;margin:0;line-height:1.5}
   /* ページ見出し行：ボタンの有無に関わらずタイトルの上端位置をそろえるため flex-start で統一 */
-  .page-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:18px}
+  .page-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;min-height:32px}
   .page-head h1{margin:0}
-  h2{font-size:19px; margin:0 0 14px}
-  .lead{color:var(--muted); font-size:14px; margin:0 0 26px} /* 文字サイズを14pxに小さく調整 */
-  .grid{display:grid; gap:18px}
+  h2{font-size:15px;font-weight:600;margin:0 0 12px;line-height:20px}
+  .lead{color:var(--muted); font-size:13px; margin:0 0 16px} /* 文字サイズを14pxに小さく調整 */
+  .grid{display:grid;gap:12px}
   .grid.cards{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-  .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--radius); padding:22px; box-shadow:var(--shadow)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
   .card.click{cursor:pointer; transition:transform .12s ease, box-shadow .12s ease}
-  .card.click:hover{transform:translateY(-2px); box-shadow:0 4px 8px rgba(30,32,40,.08),0 14px 34px rgba(30,32,40,.09)}
+  .card.click:hover{border-color:var(--brand)}
   .card .ico{width:44px;height:44px;border-radius:12px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:22px;margin-bottom:14px}
-  .card h3{margin:0 0 6px;font-size:17px}
-  .card p{margin:0;color:var(--muted);font-size:14px}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;justify-content:center;
-    background:var(--brand);color:#fff;border:none;border-radius:8px;
-    padding:11px 18px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;transition:background .12s
-  }
-  .btn:hover{background:var(--brand-ink)}
-  .btn > svg:first-child{margin-left:-4px} 
+  .card h3{margin:0 0 6px;font-size:15px;font-weight:600}
+  .card p{margin:0;color:var(--muted);font-size:13px}
+  .btn{display:inline-flex;align-items:center;gap:6px;justify-content:center;flex:none;height:32px;background:var(--brand);color:#fff;border:none;border-radius:8px;padding:0 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
+  .btn:hover{filter:brightness(.95)}
   .btn:disabled{opacity:.5;cursor:not-allowed}
-  .btn.ghost{background:transparent;color:var(--brand-ink);border:1px solid var(--line)}
-  .btn.ghost:hover{background:var(--brand-soft)}
-  .btn.accent{background:var(--accent)} .btn.accent:hover{filter:brightness(.94)}
-  .btn.sm{padding:7px 12px;font-size:13px}
-  .btn.danger{background:transparent;color:var(--danger);border:1px solid #FECACA}
-  .btn.danger:hover{background:#FEF2F2}
-  .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn.ghost{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--bg);filter:none}
+  .btn.danger{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+  .btn.danger:hover{background:#FCE6E6;color:var(--danger);border-color:#FECACA;filter:none}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
   .row.end{justify-content:flex-end}
-  .field{margin-bottom:18px}
-  label.lbl{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+  .field{margin-bottom:14px}
+  label.lbl{display:block;font-weight:600;font-size:12px;color:var(--muted);margin-bottom:4px}
   /* 「フォーマット名」ラベルと「項目設定」見出しなど、フォーム内の小見出しをそろえるための共通クラス */
-  .section-heading{display:block;font-weight:600;font-size:14px;margin:0 0 6px;color:var(--ink)}
-  .hint{color:var(--muted);font-size:13px;margin-top:4px}
-  input[type=text],select{
-    width:100%;height:36px;background:var(--bg);border:1px solid var(--border);border-radius:8px;
-    padding:0 12px;font-size:13px;font-family:inherit;color:var(--text-primary);outline:none
-  }
-  textarea{
-    width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;
-    padding:10px 12px;font-size:13px;font-family:inherit;line-height:1.6;color:var(--text-primary);outline:none;
-    resize:vertical;min-height:120px
-  }
+  .section-heading{display:block;font-weight:600;font-size:15px;margin:0 0 10px;color:var(--ink)}
+  .hint{color:var(--muted);font-size:12px;margin-top:4px}
+  input[type=text],select{width:100%;height:32px;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:0 10px;font-size:13px;font-family:inherit;color:var(--text-primary);outline:none}
+  textarea{width:100%;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;line-height:1.6;color:var(--text-primary);outline:none;resize:vertical;min-height:120px}
   input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);background:#fff}
-  textarea.val-input{min-height:36px;max-height:300px;line-height:1.4;overflow-y:hidden}
+  textarea.val-input{min-height:32px;max-height:300px;padding:5px 10px;line-height:20px;overflow-y:hidden}
   input::placeholder,textarea::placeholder{color:var(--text-muted);opacity:1}
-  .dropzone{
-    border:2px dashed var(--line);border-radius:var(--radius);padding:34px;text-align:center;
-    background:#F9FAFB;cursor:pointer;transition:.12s;color:var(--muted)
-  }
+  .dropzone{border:1px dashed #C3C7CE;border-radius:var(--radius);padding:24px;text-align:center;background:var(--surface);cursor:pointer;font-size:13px;color:var(--muted)}
   .dropzone:hover,.dropzone.drag{border-color:var(--brand);background:var(--brand-soft);color:var(--brand-ink)}
   .dropzone .big{font-size:34px;margin-bottom:6px}
   .split{display:flex;gap:20px;align-items:flex-start}
@@ -114,18 +97,18 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   #tplSplit{gap:0}
   @media(max-width:820px){.split{flex-direction:column}.split .preview-pane{width:100%!important}}
   /* 契約書作成画面：左サイドバー（フォーマット選択）＋右作業エリア（PMGのlayout/leftと同じ構造・サイズ感） */
-  .make-shell{display:flex;flex:1;min-height:0;width:100%;overflow:hidden;padding:0 calc(var(--gutter) + 16px)}
+  .make-shell{display:flex;flex:1;min-height:0;width:100%;max-width:1504px;margin:0 auto;overflow:hidden;padding:0 28px}
   @media(max-width:820px){.make-shell{flex-direction:column;height:auto;overflow:visible}}
   .make-sidebar{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;height:100%;overflow:hidden;flex:none;width:260px;min-width:220px}
   @media(max-width:820px){.make-sidebar{width:100%!important;min-width:0;height:auto;border-right:none;border-bottom:1px solid var(--line)}}
-  .make-sidebar-head{padding:10px 16px 6px;flex:none;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:11px;color:var(--text-muted);letter-spacing:.06em;text-transform:uppercase}
+  .make-sidebar-head{padding:14px 16px 8px;flex:none;display:flex;align-items:center;justify-content:space-between;font-weight:600;font-size:15px;color:var(--ink)}
   .make-sidebar-list{flex:1;overflow-y:auto;padding:0 8px 8px}
-  .side-tpl-item{display:flex;align-items:center;gap:10px;padding:9px 8px;border-radius:8px;cursor:pointer;transition:.12s}
-  .side-tpl-item:hover{background:var(--bg)}
-  .side-tpl-item.sel{background:var(--brand-soft);box-shadow:inset 0 0 0 1.5px var(--brand)}
+  .side-tpl-item{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;cursor:pointer}
+  .side-tpl-item:hover{background:var(--soft)}
+  .side-tpl-item.sel{background:var(--brand-soft)}
   .side-tpl-item .tpl-ico{width:32px;height:32px;font-size:10px;border-radius:8px;flex:none}
-  .side-tpl-item .tpl-meta .nm{font-size:13.5px}
-  .side-tpl-item .tpl-meta .sub{font-size:11.5px}
+  .side-tpl-item .tpl-meta .nm{font-size:13px}
+  .side-tpl-item .tpl-meta .sub{font-size:12px}
   .make-workarea{flex:1;min-width:0;min-height:320px;height:100%;overflow-y:auto;overflow-x:auto;padding:20px var(--gutter) 40px;scrollbar-gutter:stable}
   @media(max-width:820px){.make-workarea{height:auto;overflow:visible}}
   .make-workarea .empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius)}
@@ -139,9 +122,9 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .make-split #formBox{flex:1 1 auto;min-width:260px}
   .make-split .preview-pane{flex:none;max-width:calc(100% - 280px)}
   @media(max-width:820px){.make-split{flex-direction:column}.make-split .preview-pane{width:100%!important;max-width:100%!important}}
-  .preview-pane{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-  .pane-head{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;background:#F9FAFB}
-  .pane-head .t{font-weight:600;font-size:14px}
+  .preview-pane{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .pane-head{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:var(--surface)}
+  .pane-head .t{font-weight:600;font-size:15px;white-space:nowrap}
   .docx-preview{padding:22px 26px;max-height:520px;overflow:auto;font-size:14.5px;overflow-wrap:break-word}
   .docx-preview p{margin:0 0 10px}
   .docx-preview table{border-collapse:collapse;margin:8px 0}
@@ -150,11 +133,11 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .mask.mask-selected{outline:2px solid var(--brand);outline-offset:1px}
   .mask:hover{filter:brightness(.96)}
   /* マスクモード切替（鉛筆／消しゴム） */
-  .mask-toggle{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#fff}
-  .mask-toggle button{border:none;background:#fff;padding:6px 12px;font-size:13px;font-family:inherit;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
-  .mask-toggle button+button{border-left:1px solid var(--line)}
-  .mask-toggle button.on{background:var(--brand);color:#fff}
-  .mask-toggle button.on.erase{background:var(--accent)}
+  .mask-toggle{display:inline-flex;flex:none;padding:3px;border-radius:16px;background:#EEF0F3}
+  .mask-toggle button{height:26px;border:none;background:none;border-radius:13px;padding:0 14px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
+
+  .mask-toggle button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(17,24,39,.16)}
+
   /* 鉛筆モード：プレビュー上で選択しやすいカーソル */
   .docx-preview.mode-add{cursor:text}
   .docx-preview.mode-erase .mask{cursor:pointer;outline:1px dashed var(--danger);outline-offset:1px}
@@ -165,7 +148,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .docx-preview.mode-edit td,.docx-preview.mode-edit th{cursor:pointer}
   .docx-preview.mode-edit td:hover,.docx-preview.mode-edit th:hover{outline:2px solid var(--brand);outline-offset:-2px;background:var(--brand-soft)}
   .docx-preview.mode-edit p:hover{outline:1px dashed var(--brand);cursor:text}
-  .table-edit-toolbar{position:fixed;z-index:2000;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:8px;display:flex;flex-direction:column;gap:4px;min-width:170px}
+  .table-edit-toolbar{position:fixed;z-index:2000;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--pop);padding:8px;display:flex;flex-direction:column;gap:4px;min-width:170px}
   .table-edit-toolbar .btn{width:100%;justify-content:flex-start}
   .table-edit-toolbar-sep{height:1px;background:var(--line);margin:4px 0}
   .xlsx-preview{padding:14px;max-height:520px;overflow:auto}
@@ -184,30 +167,27 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .var-item .orig{font-size:12px;color:var(--muted);margin-bottom:8px;word-break:break-all}
   .var-item .orig b{background:var(--mask);color:var(--ink);padding:0 3px;border-radius:3px}
   .var-item .prop-row{display:flex;gap:8px;align-items:center}
-  .var-item input{flex:1}
+  .var-item .prop-row input{flex:1}
   .var-item .grp-check-col{flex:none;width:22px;display:flex;justify-content:center;padding-top:4px}
   .var-item .grp-check-col input[type=checkbox]{width:16px;height:16px;margin:0;cursor:pointer}
-  .icon-btn{background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;padding:6px;border-radius:8px}
-  .icon-btn:hover{background:#F3F4F6;color:var(--danger)}
-  .empty{color:var(--muted);text-align:center;padding:30px 10px;font-size:14px}
-  .tpl-item{display:flex;align-items:center;gap:14px;padding:16px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:var(--shadow);cursor:pointer;transition:.12s}
-  .tpl-item:hover{border-color:var(--brand);transform:translateY(-1px)}
-  .tpl-item.sel{border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
-  .tpl-ico{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:800;color:#fff}
+  .icon-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;padding:0;background:var(--surface);border:1px solid var(--line);color:var(--muted);cursor:pointer;border-radius:8px}
+  .icon-btn:hover{background:#FCE6E6;color:var(--danger);border-color:#FECACA}
+  .empty{color:var(--muted);text-align:center;padding:28px 10px;font-size:13px}
+  .tpl-item{display:flex;align-items:center;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer}
+  .tpl-item:hover{background:#F5F6F8}
+  .tpl-item.sel{border-color:var(--brand)}
+  .tpl-ico{width:36px;height:36px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:600;color:#fff}
   .tpl-ico.docx{background:#2b579a}.tpl-ico.xlsx{background:#217346}
-  .tpl-meta{flex:1}.tpl-meta .nm{font-weight:600}.tpl-meta .sub{font-size:13px;color:var(--muted)}
-  .pill{font-size:12px;padding:3px 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
-  .tabs{display:flex;gap:6px;background:#F3F4F6;padding:5px;border-radius:12px;width:max-content;margin-bottom:22px}
-  .tabs button{border:none;background:none;padding:9px 18px;border-radius:9px;cursor:pointer;font-family:inherit;font-size:14px;font-weight:600;color:var(--muted)}
-  .tabs button.on{background:#fff;color:var(--brand-ink);box-shadow:var(--shadow)}
+  .tpl-meta{flex:1}.tpl-meta .nm{font-size:13px;font-weight:600}.tpl-meta .sub{font-size:12px;color:var(--muted)}
+  .pill{display:inline-flex;align-items:center;height:21px;font-size:12px;padding:0 10px;border-radius:999px;background:var(--brand-soft);color:var(--brand-ink);font-weight:600}
+  .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto;scrollbar-width:none}
+  .tabs button{position:relative;flex:none;height:40px;border:none;background:none;padding:0 14px;cursor:pointer;font-family:inherit;font-size:13px;font-weight:500;color:var(--muted);display:inline-flex;align-items:center;gap:6px}
+  .tabs button.on{color:var(--ink);font-weight:600}
   .form-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px 14px}
   .form-grid.rg-entry-grid{grid-template-columns:1fr;gap:6px}
   /* 「各項目を入力」画面（テンプレートの値入力欄）だけ、縦方向を詰めて画面の縦幅を抑える */
   #fieldsAndGroups label.lbl{margin-bottom:2px}
-  #fieldsAndGroups textarea.val-input{padding:6px 10px;min-height:34px}
-  .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:12px;font-size:14px;box-shadow:var(--shadow);z-index:200;opacity:0;transition:.25s;pointer-events:none}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(-4px)}
-  .toast.err{background:var(--danger)}
+  #fieldsAndGroups textarea.val-input{padding:5px 10px;min-height:32px}
   /* 画面全体の保存バー（右下固定。変更があるときだけ表示） */
   .save-fab{position:fixed;right:24px;bottom:24px;z-index:200;display:flex;align-items:center;gap:8px}
   .save-fab[hidden]{display:none}
@@ -224,19 +204,19 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   @media (max-width:640px){.save-fab{right:16px;bottom:16px}}
   .backdrop{position:fixed;inset:0;background:rgba(20,22,28,.45);display:none;place-items:center;z-index:150;padding:20px}
   .backdrop.show{display:grid}
-  .modal{background:var(--surface);border-radius:16px;max-width:640px;width:100%;max-height:88vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-  .modal-head{padding:20px 24px 6px}.modal-head h2{margin:0}
-  .modal-body{padding:8px 24px}
-  .modal-foot{padding:16px 24px 22px;display:flex;gap:10px;justify-content:flex-end;position:sticky;bottom:0;background:linear-gradient(transparent,var(--surface) 30%)}
+  .modal{background:var(--surface);border-radius:12px;padding:20px 22px;width:100%;max-width:640px;box-shadow:var(--pop);position:relative;max-height:88vh;overflow-y:auto}
+  .modal-head{padding:0 0 12px}.modal-head h2{margin:0}
+  .modal-body{padding:0}
+  .modal-foot{padding:12px 0 0;display:flex;gap:8px;justify-content:flex-end;position:sticky;bottom:0;background:var(--surface)}
   .confirm-row{display:grid;grid-template-columns:140px 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
   .confirm-row .k{font-size:13px;color:var(--muted);font-weight:600}
   .spinner{width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:spin .7s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .loading-overlay{position:fixed;inset:0;background:rgba(245,244,240,.7);backdrop-filter:blur(2px);display:none;place-items:center;z-index:180}
   .loading-overlay.show{display:grid}
-  .loading-box{background:#fff;padding:24px 30px;border-radius:14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:14px;font-weight:600}
+  .loading-box{background:#fff;padding:16px 22px;border-radius:12px;box-shadow:var(--pop);display:flex;align-items:center;gap:12px;font-size:13px;font-weight:600}
   .loading-box .spinner{border-color:var(--brand-soft);border-top-color:var(--brand)}
-  .warnbox{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:16px}
+  .warnbox{background:#FEF3C7;color:#B45309;border-radius:8px;padding:10px 14px;font-size:13px;margin-bottom:14px}
   .thumb-preview{margin-top:12px;display:flex;justify-content:center}
   .thumb-preview img{max-height:110px;border-radius:6px;border:1px solid var(--line);box-shadow:0 2px 8px rgba(0,0,0,.06)}
   /* マスクの項目名ツールチップ（ネイティブtitleは表示が遅いため自前実装） */
@@ -246,19 +226,23 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   /* ==== 共通認証ゲート（Auth Gate） ==== */
   .modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:1000;display:flex;align-items:center;justify-content:center}
   .modal-overlay.hidden{display:none}
-  .modal{background:var(--surface);border-radius:16px;padding:36px;width:100%;max-width:440px;box-shadow:0 8px 40px rgba(0,0,0,.18);position:relative;max-height:90vh;overflow-y:auto}
-  .modal-icon{margin-bottom:12px;color:var(--accent)}
-  .modal h2{font-size:18px;font-weight:700;margin-bottom:6px}
-  .modal p{font-size:13px;color:var(--text-muted);margin-bottom:20px;line-height:1.6}
-  .modal input{width:100%;height:36px;border:1px solid var(--border);border-radius:8px;padding:0 12px;font-size:13px;font-family:inherit;background:var(--bg);outline:none;margin-bottom:10px}
+  .modal-overlay .modal{max-width:400px}
+  .modal-icon{display:none}
+  .modal h2{font-size:15px;font-weight:600;margin-bottom:6px}
+  .modal p{font-size:13px;color:var(--text-secondary);margin-bottom:14px;line-height:1.6}
+  .modal input{width:100%;height:32px;border:1px solid var(--border);border-radius:8px;padding:0 10px;font-size:13px;font-family:inherit;background:var(--surface);outline:none;margin-bottom:10px}
   .modal input:focus{border-color:var(--accent);background:#fff}
-  .modal .btn-primary{width:100%;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+  .modal .btn-primary{height:32px;margin-left:auto;padding:0 14px;background:var(--accent);color:#fff;border:none;border-radius:8px;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
   .modal .btn-primary:hover{filter:brightness(.92)}
   .modal .btn-primary:disabled{opacity:.6;cursor:not-allowed}
-  .modal-status{font-size:12px;text-align:center;min-height:18px;margin-top:10px;display:flex;align-items:center;justify-content:center;gap:4px}
-  .modal-close-btn{position:absolute;top:20px;right:20px;background:none;border:none;cursor:pointer;color:var(--text-muted);padding:4px;display:flex}
+  .modal-status{font-size:12px;margin-top:8px;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+  .modal-close-btn{position:absolute;top:18px;right:18px;background:none;border:none;cursor:pointer;color:var(--text-muted);padding:4px;display:flex}
   .modal-close-btn:hover{color:var(--text-primary)}
-  .header-links{display:contents}
+  .header-links{align-self:stretch;display:flex;align-items:stretch;gap:4px;padding-left:24px;position:relative;min-width:0;overflow-x:auto;scrollbar-width:none} .header-links::before{content:'';position:absolute;left:0;top:50%;width:1px;height:28px;margin-top:-14px;background:var(--border)}
+  .header-links .link-btn{position:relative;flex:none;height:auto;padding:0 14px;border-radius:0;font-weight:500;white-space:nowrap} .header-links .link-btn:hover{background:none;color:var(--ink)}
+  .header-links .link-btn.on{color:var(--ink);font-weight:600} .header-links .link-btn.on::after{content:'';position:absolute;left:14px;right:14px;bottom:max(0px,calc(50% - 26px));height:3px;border-radius:3px;background:var(--accent)}
+  .tabs button.on::after{content:'';position:absolute;left:14px;right:14px;bottom:0;height:2px;border-radius:3px;background:var(--accent)}
+  .hd-text-btn{height:32px;padding:0 12px;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text-secondary);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
   /* 作成画面は幅820px以下で縦に積むので、中ではなく main ごと動かす（固定のままだと下が切れる） */
   @media(max-width:820px){main#app.fill{display:block;overflow-y:auto}.make-workarea{scrollbar-gutter:auto}}
   @media(max-width:720px){
@@ -267,22 +251,15 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     .app-header{flex-wrap:wrap;height:auto;padding:10px 16px 0;gap:8px 12px}
     .app-header .app-title{margin-right:0}
     .app-header .header-center{display:none}
-    .app-header .header-right > button{height:32px!important;border-color:transparent!important}
     .app-header .header-right{display:contents}
     #authStatusText{margin-left:auto;white-space:nowrap}
-    .header-links{order:9;flex:0 0 100%;display:flex;align-items:center;justify-content:space-between;gap:4px;height:44px;overflow-x:auto}
-    .header-links .link-btn{flex:none;height:44px;padding:0 6px;font-size:13px;white-space:nowrap}
-    .header-links .link-btn svg{display:none}
+    .header-links{order:9;flex:0 0 100%;height:44px;padding-left:0} .header-links::before{display:none} .hd-text-btn{border-color:transparent;padding:0 4px}
     .dash-top{padding:14px 16px 0}
-    .wrap{padding:14px 16px 80px}
-    h1{font-size:20px}
+    .wrap{padding:20px 16px 80px}
     .page-head{flex-wrap:wrap;align-items:center;gap:10px}
     .page-head h1{white-space:nowrap}
     .card{padding:16px!important}
-    .btn{white-space:nowrap;padding:8px 14px;font-size:14px}
-    .btn.sm{padding:6px 10px}
     .link-btn,.unshare-btn{min-height:32px}
-    .icon-btn{min-width:32px;min-height:32px}
     input[type=text],select,textarea,.modal input{font-size:16px!important}
     .make-shell{padding:14px 16px 0}
     .make-sidebar{border:1px solid var(--line);border-radius:var(--radius)}
@@ -299,7 +276,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     .pane-head .t{white-space:nowrap}
     .pane-head .top-spacer{display:none}
     .pane-head .mask-toggle{order:3;flex:0 0 100%}
-    .pane-head .mask-toggle button{flex:1;justify-content:center;height:32px;padding:0 4px;white-space:nowrap}
+    .pane-head .mask-toggle button{flex:1;justify-content:center;padding:0 4px;white-space:nowrap}
     #autoDetectBtn{margin-left:auto!important}
     #groupActions{order:3;flex:0 0 100%;flex-wrap:wrap;margin:0!important}
     #groupActions:empty{display:none}
@@ -309,8 +286,6 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     .tpl-item{flex-wrap:wrap;justify-content:flex-end;gap:10px;padding:12px}
     .tpl-item .tpl-meta{flex:1 1 calc(100% - 52px);min-width:0;overflow-wrap:anywhere}
     .tpl-item .pill{margin-right:auto}
-    .toast{left:16px;right:16px;bottom:16px;width:max-content;max-width:calc(100% - 32px);margin:0 auto;transform:none}
-    .toast.show{transform:translateY(-4px)}
     .save-fab{right:16px;bottom:16px}
     .save-fab-status,.save-fab-btn{white-space:nowrap}
     .backdrop,.modal-overlay{padding:16px}
@@ -322,9 +297,16 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     .modal-head,.modal-body{padding:0!important}
     .modal-head{padding-bottom:12px!important}
     .modal > .row.end{padding:16px 0 0!important}
-    .modal-foot{flex-wrap:wrap;bottom:-20px;margin:0 -16px -20px;padding:16px}
+    .modal-foot{flex-wrap:wrap;bottom:-20px;margin:0 -16px -20px;padding:12px 16px 16px}
     .modal-close-btn{top:12px;right:12px;width:32px;height:32px;align-items:center;justify-content:center}
   }
+  /* 保存の知らせとエラーの帯（全アプリ共通） */
+  #ui-error{position:fixed;top:76px;left:50%;transform:translateX(-50%);z-index:5000;box-sizing:border-box;width:min(760px,calc(100vw - 32px));display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:8px;background:#FCE6E6;color:#D6363C;font-size:13px;line-height:1.6;box-shadow:0 6px 16px rgba(17,24,39,.12)}
+  #ui-error[hidden]{display:none} #ui-error span{flex:1;white-space:pre-line;overflow-wrap:anywhere}
+  #ui-error button{flex:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;border:none;background:none;color:inherit;cursor:pointer}
+  #ui-saved{position:fixed;right:24px;bottom:24px;z-index:5000;box-sizing:border-box;max-width:calc(100vw - 32px);display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;background:#fff;border:1px solid #E4E7EC;color:#166534;font-size:13px;font-weight:600;line-height:1.5;box-shadow:0 6px 16px rgba(17,24,39,.12);opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s;pointer-events:none}
+  #ui-saved.show{opacity:1;transform:none} #ui-saved svg{flex:none}
+  @media(max-width:720px){#ui-error{top:107px} #ui-error button{width:32px;height:32px;margin:-6px -8px -6px 0} #ui-saved{right:16px;bottom:16px}}
 </style>
 </head>
 <body>
@@ -335,16 +317,16 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
     </span>
     <h1 class="app-title">契約書自動作成</h1>
   </div>
-  <div class="header-center" id="headerCenterSlot"></div>
+  <div class="header-links">
+    <button class="link-btn" data-view="home" onclick="go('home')">契約書作成</button>
+    <button class="link-btn" data-view="history" onclick="go('history')">生成履歴</button>
+    <button class="link-btn" data-view="templates" onclick="go('templates')">フォーマット管理</button>
+    <button class="link-btn" data-view="companyProfile" onclick="go('companyProfile')">自社情報</button>
+    <button class="link-btn" data-view="aiSettings" onclick="go('aiSettings')">AI設定</button>
+  </div>
   <div class="header-right" id="headerRightSlot">
-    <div class="header-links">
-    <button class="link-btn" onclick="go('history')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path><path d="M12 7v5l4 2"></path></svg>生成履歴</button>
-    <button class="link-btn" onclick="go('templates')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>フォーマット管理</button>
-    <button class="link-btn" onclick="go('companyProfile')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M3 21h18"></path><path d="M5 21V7l7-4 7 4v14"></path><path d="M9 21v-6h6v6"></path></svg>自社情報</button>
-    <button class="link-btn" onclick="go('aiSettings')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px;margin-right:4px"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>AI設定</button>
-    </div>
     <span id="authStatusText" style="font-size:12px;color:var(--text-muted);display:inline-flex;align-items:center;gap:4px;"></span>
-    <button onclick="AuthGate.show()" style="height:28px;box-sizing:border-box;background:none;border:1px solid var(--border);border-radius:6px;padding:0 10px;font-size:11px;cursor:pointer;color:var(--text-secondary);display:inline-flex;align-items:center;">変更</button>
+    <button type="button" class="hd-text-btn" onclick="AuthGate.show()">変更</button>
   </div>
 </header>
 
@@ -367,9 +349,36 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   </div>
 </div>
 <main id="app"></main>
+<script>
+/* 保存の知らせとエラーの帯（全アプリ共通） */
+function showError(text){
+  let box=document.getElementById('ui-error');
+  if(!box){
+    box=document.createElement('div'); box.id='ui-error'; box.setAttribute('role','alert');
+    box.innerHTML='<span></span><button type="button" title="閉じる"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg></button>';
+    box.querySelector('button').onclick=()=>{ box.hidden=true; };
+    document.body.append(box);
+  }
+  box.querySelector('span').textContent=text; box.hidden=false;
+}
+let savedTimer=null;
+function showSaved(text){
+  const err=document.getElementById('ui-error'); if(err) err.hidden=true;
+  let el=document.getElementById('ui-saved');
+  if(!el){
+    el=document.createElement('div'); el.id='ui-saved'; el.setAttribute('role','status');
+    el.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5l10 -10"/></svg><span></span>';
+    document.body.append(el);
+  }
+  el.querySelector('span').textContent=text;
+  const bar=[...document.querySelectorAll('.save-fab')].find(b=>b.getClientRects().length);
+  el.style.bottom=bar?(24+bar.offsetHeight+8)+'px':'';
+  void el.offsetWidth; el.classList.add('show');
+  clearTimeout(savedTimer); savedTimer=setTimeout(()=>el.classList.remove('show'), text.length>20?6000:2500);
+}
+</script>
 <div class="loading-overlay" id="loading"><div class="loading-box"><span class="spinner"></span><span id="loadingText">AIが処理しています…</span></div></div>
 <div class="backdrop" id="backdrop"></div>
-<div class="toast" id="toast"></div>
 <div class="save-fab" id="saveFab" hidden><span class="save-fab-status" id="saveFabStatus"></span><button type="button" class="save-fab-btn" id="saveFabBtn" onclick="saveTemplate()">保存</button></div>
 <script>
 /* ============================================================
@@ -471,7 +480,7 @@ function sanitizeFilename(name){
 /* ============================================================
    ユーティリティ
 ============================================================ */
-function toast(msg, isErr){ const t=document.getElementById('toast'); t.textContent=msg; t.className='toast show'+(isErr?' err':''); setTimeout(()=>t.className='toast',2600); }
+function toast(msg, isErr){ if(isErr) showError(msg); else showSaved(msg); }
 function loading(on, text){ const l=document.getElementById('loading'); document.getElementById('loadingText').textContent=text||'AIが処理しています…'; l.classList.toggle('show',!!on); }
 function esc(s){ return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function fileToBase64(file){ return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.onerror=rej;r.readAsDataURL(file);}); }
@@ -533,6 +542,10 @@ function render(view, arg){
   app.classList.toggle('fill', view==='home');
   app.classList.toggle('wrap', view!=='home');
   app.innerHTML='';
+  const tab={ templateNew:'templates', aiNewFormat:'home' }[view]||view;
+  document.querySelectorAll('.header-links .link-btn').forEach(b=>{ const on=b.dataset.view===tab; b.classList.toggle('on', on); if(on) b.parentElement.scrollLeft=b.offsetLeft-(b.parentElement.clientWidth-b.offsetWidth)/2; });
+  // 読み直しても同じ画面が開くよう、アドレスに持つ
+  const place=new URL(location.href); if(tab==='home') place.searchParams.delete('tab'); else place.searchParams.set('tab', tab); if(place.href!==location.href) history.replaceState(null,'',place);
   ({ home:viewHome, templates:viewTemplates,
      templateNew:viewTemplateNew, history:viewHistory, aiSettings:viewAiSettings,
      aiNewFormat:viewAiNewFormat, companyProfile:viewCompanyProfile }[view]||viewHome)(app, arg);
@@ -547,23 +560,23 @@ function viewAiSettings(app){
     </div>
     <div class="wrap" style="max-width:760px;margin:0;padding:0">
       <div class="card" style="margin-bottom:20px">
-        <h2 style="font-size:16px;margin:0 0 6px">AI自動入力時の固定ルール</h2>
+        <h2>AI自動入力時の固定ルール</h2>
         <p class="hint" style="margin:0 0 14px">
           特定の項目の解釈の仕方など、入力値を読み取らせる際に毎回伝えたい前提を書いてください。
         </p>
         <textarea id="aiDefaultInstructionsInput" style="min-height:138px" placeholder="例：\n・「甲」は常に委託者側、「乙」は受託者側です。\n・金額は税別で記載してください。\n・日付は西暦（20XX年）で統一してください。">${esc(state.aiDefaultInstructions||'')}</textarea>
         <div class="row end" style="margin-top:16px">
-          <button class="btn" id="saveAiSettingsBtn">${icon('checkCircle',15)} 保存する</button>
+          <button class="btn" id="saveAiSettingsBtn">保存</button>
         </div>
       </div>
       <div class="card">
-        <h2 style="font-size:16px;margin:0 0 6px">AI自動ファイル名生成のルール</h2>
+        <h2>AI自動ファイル名生成のルール</h2>
         <p class="hint" style="margin:0 0 14px">
           「内容を確認する」を押したときに、AIへ伝えるファイル名の付け方のルールを書いてください。
         </p>
         <textarea id="aiFilenameFormatInput" style="min-height:90px" placeholder="例：\n・「日付_甲の会社名_フォーマット名」の順で、アンダースコアで区切ってください。\n・日付はYYYYMMDD形式にしてください。">${esc(state.aiFilenameFormat||'')}</textarea>
         <div class="row end" style="margin-top:16px">
-          <button class="btn" id="saveAiFilenameFormatBtn">${icon('checkCircle',15)} 保存する</button>
+          <button class="btn" id="saveAiFilenameFormatBtn">保存</button>
         </div>
       </div>
     </div>`;
@@ -593,7 +606,7 @@ function viewCompanyProfile(app){
     </p>
     <div class="wrap" style="max-width:640px;margin:0;padding:0">
       <div class="card" style="margin-bottom:20px">
-        <h2 style="font-size:16px;margin:0 0 6px">基本の立場</h2>
+        <h2>基本の立場</h2>
         <p class="hint" style="margin:0 0 14px">新しいフォーマットを作るときの「自社の立場」の初期値です（都度変更もできます）。</p>
         <select id="cpDefaultRole" style="max-width:280px">
           <option value="">未設定（都度選ぶ）</option>
@@ -602,7 +615,7 @@ function viewCompanyProfile(app){
         </select>
       </div>
       <div class="card">
-        <h2 style="font-size:16px;margin:0 0 14px">自社の情報</h2>
+        <h2>自社の情報</h2>
         <div class="field"><label class="lbl">会社名</label><input type="text" id="cpName" value="${esc(p.name)}" placeholder="例：株式会社サンプル"></div>
         <div class="field"><label class="lbl">郵便番号</label><input type="text" id="cpPostalCode" value="${esc(p.postalCode)}" placeholder="例：100-0001"></div>
         <div class="field"><label class="lbl">住所</label><input type="text" id="cpAddress" value="${esc(p.address)}" placeholder="例：東京都千代田区〇〇1-2-3"></div>
@@ -617,7 +630,7 @@ function viewCompanyProfile(app){
         </div>
         <div class="field"><label class="lbl">インボイス登録番号</label><input type="text" id="cpInvoiceNo" value="${esc(p.invoiceNo)}" placeholder="例：T1234567890123"></div>
         <div class="row end" style="margin-top:16px">
-          <button class="btn" id="saveCompanyProfileBtn">${icon('checkCircle',15)} 保存する</button>
+          <button class="btn" id="saveCompanyProfileBtn">保存</button>
         </div>
       </div>
     </div>`;
@@ -650,7 +663,7 @@ function viewHome(app){
       <aside class="make-sidebar" id="makeSidebar" style="width:${getUiSize('sidebarWidth',260)}px">
         <div class="make-sidebar-head">
           <span>フォーマット一覧</span>
-          <span style="color:var(--text-muted)">${state.templates.length}件</span>
+          <span style="font-size:12px;font-weight:400;color:var(--text-muted)">${state.templates.length}件</span>
         </div>
         <div class="make-sidebar-list" id="sideTplList"></div>
       </aside>
@@ -727,7 +740,7 @@ function renderSideTplList(){
   const list=document.getElementById('sideTplList');
   if(!list) return;
   if(!state.templates.length){
-    list.innerHTML='<div class="empty" style="padding:20px 10px;font-size:13px">まだフォーマットがありません。<br>右上の「フォーマット管理」から追加してください。</div>';
+    list.innerHTML='<div class="empty" style="padding:20px 10px;font-size:13px">まだフォーマットがありません。<br>「フォーマット管理」から追加してください。</div>';
     return;
   }
   list.innerHTML='';
@@ -760,7 +773,7 @@ function renderMakeWorkarea(){
   if(!m || !m.template){
     box.innerHTML=`
       <div class="make-start" style="padding:60px 20px;text-align:center">
-        <h2 style="margin:0 0 6px;font-size:19px">契約書を作成</h2>
+        <h2 style="margin:0 0 6px;font-size:18px">契約書を作成</h2>
         <p class="hint" style="margin:0 0 26px">まずは作り方を選んでください。</p>
         <div class="row" style="justify-content:center;gap:16px;flex-wrap:wrap;align-items:stretch">
           <div class="card" style="width:290px;text-align:left">
@@ -782,15 +795,15 @@ function renderMakeWorkarea(){
   const showPreview=!!m.showPreview;
   box.innerHTML=`
     <div>
-      <button type="button" id="backToPickerBtn" class="link-btn" style="margin:0 0 8px 8px;padding:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px;margin-right:4px"><path d="m15 18-6-6 6-6"/></svg>別の作り方を選ぶ</button>
-      <h2 style="margin:0 0 10px 8px;font-size:18px">${esc(t.name)}</h2>
+      <button type="button" id="backToPickerBtn" class="link-btn" style="margin:0 0 8px;padding:0"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;pointer-events:none;vertical-align:-2px;margin-right:4px"><path d="m15 18-6-6 6-6"/></svg>別の作り方を選ぶ</button>
+      <h2 style="margin:0 0 10px;font-size:18px;line-height:1.5">${esc(t.name)}</h2>
       <div class="row" style="gap:8px">
         <span class="pill">${t.fileType==='docx'?'.docx':'.xlsx'}</span>
         <button class="btn ghost sm" id="togglePreviewBtn">${icon('eye',14)} ${showPreview?'書面プレビューを隠す':'書面プレビューを表示'}</button>
         <button class="btn ghost sm" id="clearInputsBtn" title="入力内容をクリア">${icon('trash',14)} 入力内容をクリア</button>
       </div>
     </div>
-    <div class="tabs" style="margin-top:14px;margin-bottom:0">
+    <div class="tabs" style="margin-top:8px">
       <button class="${m.mode==='auto'?'on':''}" onclick="switchMode('auto')">${icon('sparkles',14)} AI自動入力</button>
       <button class="${m.mode==='manual'?'on':''}" onclick="switchMode('manual')">${icon('keyboard',14)} 手動入力</button>
     </div>
@@ -1446,7 +1459,7 @@ function buildMaskArea(){
             <button data-mode="erase" class="erase ${d.maskMode==='erase'?'on':''}">${icon('eraser',14)} 除去</button>
             <button data-mode="edit" class="${d.maskMode==='edit'?'on':''}">${icon('settings',14)} 編集</button>
           </div>
-          <button class="btn sm accent" id="autoDetectBtn" style="margin-left:8px">${icon('sparkles',14)} AIで自動マスク</button>
+          <button class="btn sm accent" id="autoDetectBtn" style="margin-left:auto">${icon('sparkles',14)} AIで自動マスク</button>
         </div>
         <div class="pane-head" style="border-top:none;padding-top:0">
           <span class="hint" style="margin:0" id="maskHelp"></span>
@@ -3258,7 +3271,7 @@ function maybeSaveAiGeneratedTemplate(t){
           今回AIが自動で作成したフォーマット「${esc(t.name)}」を、次回以降も使えるように保存しますか？
         </p></div>
         <div class="modal-body" style="display:flex;flex-direction:column;gap:10px">
-          <button class="btn ghost" id="saveAiTplYes" style="justify-content:flex-start">${icon('checkCircle',15)} 保存する</button>
+          <button class="btn ghost" id="saveAiTplYes" style="justify-content:flex-start">保存</button>
           <button class="btn ghost" id="saveAiTplNo" style="justify-content:flex-start">保存しない（今回限り）</button>
         </div>
       </div>`;
@@ -3292,7 +3305,7 @@ function renderAutoBox(){
     : '';
   box.innerHTML=`
     <div class="card" style="margin-bottom:22px">
-      <h2 style="font-size:16px">情報ソースを貼り付け</h2>
+      <h2>情報ソースを貼り付け</h2>
       <div class="split">
       <div class="field">
         <label class="lbl">テキスト</label>
@@ -3428,7 +3441,7 @@ function renderMakeFormFields(){
   box.innerHTML=`
     <div class="card" style="padding:18px 22px">
       <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:10px">
-        <h2 style="font-size:16px;margin:0">各項目を入力</h2>
+        <h2 style="margin:0">各項目を入力</h2>
       </div>
       <div id="fieldsAndGroups"></div>
       <div class="row end" style="margin-top:14px;gap:8px">
@@ -4144,7 +4157,7 @@ window.addEventListener('DOMContentLoaded', () => AuthGate.init());
     setTimeout(()=>toast('ライブラリの読み込みに失敗：'+miss.join(' / ')+'（ネット接続やCDNのブロックをご確認ください）', true), 400);
   }
 })();
-go('home');
+go({ history:1, templates:1, companyProfile:1, aiSettings:1 }[new URLSearchParams(location.search).get('tab')] ? new URLSearchParams(location.search).get('tab') : 'home');
 </script>
 </body>
 </html>

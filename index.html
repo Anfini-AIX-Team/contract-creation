@@ -3969,7 +3969,7 @@ async function generateDocx(t, values, filename){
         }
       }
     }
-    pendingEdits.push({ edit, value });
+    pendingEdits.push({ edit, value, start });
   });
 
   // 同様に、各繰り返し行グループの対象行（アンカー）も、他のどのグループの展開よりも先に
@@ -3999,8 +3999,9 @@ async function generateDocx(t, values, filename){
     rgExpandRowGroup(anchor.trNode, anchor.memberVars.map(v=>v.originalText), entries);
   });
 
-  // 展開が終わったあとで、あらかじめ解決しておいたノード参照に直接書き込む
-  pendingEdits.forEach(({edit, value})=>applyRunEdit(edit, value));
+  // 展開が終わったあとで、あらかじめ解決しておいたノード参照に直接書き込む。
+  // 同じ文の中に項目が2つ以上あると、前から書くと文字数が変わって後ろの位置がずれるので、後ろから書く
+  pendingEdits.sort((a,b)=>b.start-a.start).forEach(({edit, value})=>applyRunEdit(edit, value));
 
   // その変数だけで構成されていて値が未入力だった段落を、ここでまとめて削除する
   // （行が詰まった状態になる）。

@@ -40,14 +40,23 @@ function themeMix(c, t) {
   const to = t > 0 ? 255 : 0, k = Math.abs(t);
   return '#' + [1, 3, 5].map((i) => Math.round(parseInt(c.slice(i, i + 2), 16) * (1 - k) + to * k).toString(16).padStart(2, '0')).join('').toUpperCase();
 }
+// ポータルに出す名前をこのアプリの名前にそろえるため、<title> をシステム監視に知らせる（動き始めに1回だけ。書くのは変わったときだけ）
+let toldName = '';
+function tellName(context, text) {
+  const name = (text.match(/<title>([^<]{1,60})<\/title>/) || [])[1];
+  if (!context.env.THEME || !name || name === toldName) return;
+  toldName = name;
+  context.waitUntil(context.env.THEME.fetch('https://internal/internal/app-name', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: THEME_APP, name }) }).catch(() => { toldName = ''; }));
+}
 export async function onRequest(context) {
   const res = await context.next();
   if (!res.body || !/text\/html/.test(res.headers.get('content-type') || '')) return res;
   const color = await themeColor(context.env);
   const tile = themeCache.tile;
   const recolor = /^#[0-9A-F]{6}$/i.test(color) && color.toUpperCase() !== THEME_FROM[0][0];
-  if (!recolor && !tile) return res;
+  if (!recolor && !tile && !context.env.THEME) return res;
   let text = await res.text();
+  tellName(context, text);
   if (recolor) {
     const map = new Map(THEME_FROM.map(([hex, t]) => [hex.slice(1).toUpperCase(), themeMix(color.toUpperCase(), t).slice(1)]));
     const re = new RegExp('(#|%23)(' + [...map.keys()].join('|') + ')(?![0-9A-Fa-f])', 'gi');

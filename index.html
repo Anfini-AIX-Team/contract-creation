@@ -133,6 +133,7 @@ body *{scrollbar-width:thin;scrollbar-color:rgba(156,163,175,.55) transparent}bo
   .mask.mask-selected{outline:2px solid var(--brand);outline-offset:1px}
   .mask:hover{filter:brightness(.96)}
   /* マスクモード切替（鉛筆／消しゴム） */
+  .src-link{color:var(--brand-ink);text-decoration:none}.src-link:hover{text-decoration:underline}
   .mask-toggle{display:inline-flex;flex:none;padding:3px;border-radius:16px;background:#EEF0F3}
   .mask-toggle button{height:26px;border:none;background:none;border-radius:13px;padding:0 14px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;color:var(--muted);display:inline-flex;align-items:center;gap:5px}
 
@@ -3594,7 +3595,7 @@ function renderCompanyLookupResult(companyPropName, companyName, result){
       <div style="font-weight:600;margin-bottom:4px">${esc(c.name||companyName)}</div>
       <div style="font-size:13px;color:var(--text-secondary);margin-bottom:2px">住所：${esc(c.address||'（不明）')}</div>
       <div style="font-size:13px;color:var(--text-secondary);margin-bottom:8px">代表者：${esc(c.representative||'（不明）')}</div>
-      ${c.sourceUrl?`<div style="font-size:12px;margin-bottom:8px">出典：<a href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceTitle||c.sourceUrl)}</a></div>`:''}
+      ${c.sourceUrl?`<div style="font-size:12px;margin-bottom:8px">出典：<a class="src-link" href="${esc(c.sourceUrl)}" target="_blank" rel="noopener">${esc(c.sourceTitle||c.sourceUrl)}</a></div>`:''}
       <button class="btn sm accent" data-apply="${i}">この内容を反映する</button>`;
     card.querySelector('[data-apply]').onclick=()=>applyCompanyCandidate(companyPropName, c);
     list.appendChild(card);

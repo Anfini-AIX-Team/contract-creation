@@ -539,11 +539,18 @@ function render(view, arg){
   const tab={ templateNew:'templates', aiNewFormat:'home' }[view]||view;
   document.querySelectorAll('.header-links .link-btn').forEach(b=>{ const on=b.dataset.view===tab; b.classList.toggle('on', on); if(on) b.parentElement.scrollLeft=b.offsetLeft-(b.parentElement.clientWidth-b.offsetWidth)/2; });
   // 読み直しても同じ画面が開くよう、アドレスに持つ
-  const place=new URL(location.href); if(tab==='home') place.searchParams.delete('tab'); else place.searchParams.set('tab', tab); if(place.href!==location.href) history.replaceState(null,'',place);
+  const place=new URL(location.href); if(tab==='home') place.searchParams.delete('tab'); else place.searchParams.set('tab', tab); if(place.href!==location.href) history[render.ready?'pushState':'replaceState'](null,'',place);
+  render.ready=true;
   ({ home:viewHome, templates:viewTemplates,
      templateNew:viewTemplateNew, history:viewHistory, aiSettings:viewAiSettings,
      aiNewFormat:viewAiNewFormat, companyProfile:viewCompanyProfile }[view]||viewHome)(app, arg);
 }
+const tabInUrl=()=>{ const t=new URLSearchParams(location.search).get('tab'); return ['history','templates','companyProfile','aiSettings'].includes(t)?t:'home'; };
+// ブラウザの戻る・進む。保存していない変更があって移らなかったときは、アドレスも今の画面に戻す
+window.addEventListener('popstate',()=>{
+  const before=state.view; go(tabInUrl());
+  if(state.view===before && before==='templateNew'){ const u=new URL(location.href); u.searchParams.set('tab','templates'); history.pushState(null,'',u); }
+});
 /* ============================================================
    画面：AI設定（常に考慮すべき事項の既定文を保存し、AI自動入力にのみ付与する）
 ============================================================ */
@@ -1944,7 +1951,7 @@ function showTextEditModal(title, initialText){
           <textarea id="textEditArea" rows="6" style="width:100%;resize:vertical;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;box-sizing:border-box"></textarea>
         </div>
         <div class="modal-foot">
-          <button class="btn ghost" id="textEditCancel">キャンセル</button>
+          <button class="btn ghost" data-close id="textEditCancel">キャンセル</button>
           <button class="btn" id="textEditOk">${icon('checkCircle',15)} 反映する</button>
         </div>
       </div>`;
@@ -2476,7 +2483,7 @@ function showRenameSharedConfirm(oldName, newName, otherCount, callback){
         <button class="btn ghost" id="renameAllBtn" style="justify-content:flex-start">他の${otherCount}件も変更する（結合を維持）</button>
         <button class="btn ghost" id="renameOnlyBtn" style="justify-content:flex-start">これだけ変更する（結合から外して独立させる）</button>
       </div>
-      <div class="row end" style="padding:0 20px 20px"><button class="btn ghost" id="renameCancelBtn">キャンセル</button></div>
+      <div class="row end" style="padding:0 20px 20px"><button class="btn ghost" data-close id="renameCancelBtn">キャンセル</button></div>
     </div>`;
   bd.classList.add('show');
   function finish(choice){ bd.classList.remove('show'); callback(choice); }
@@ -3157,7 +3164,7 @@ function maybeSaveAiGeneratedTemplate(t){
         </div>
       </div>`;
     bd.classList.add('show');
-    function finish(){ bd.classList.remove('show'); resolve(); }
+    function finish(){ bd.onclose=null; bd.classList.remove('show'); resolve(); }
     document.getElementById('saveAiTplYes').onclick=()=>{
       state.templates.push({ id:t.id, name:t.name, fileType:t.fileType, fileBase64:t.fileBase64, role:t.role||'', selfLabel:t.selfLabel||'', variables:t.variables, repeatGroups:t.repeatGroups });
       saveTemplates();
@@ -3165,6 +3172,7 @@ function maybeSaveAiGeneratedTemplate(t){
       toast('フォーマットを保存しました');
       finish();
     };
+    bd.onclose=finish; // Esc などで閉じただけのときは、次の出力でもう一度聞く
     document.getElementById('saveAiTplNo').onclick=()=>{
       delete t.__unsaved; // このセッション中は再度聞かない
       finish();
@@ -3440,7 +3448,7 @@ async function openCompanyLookupModal(companyPropName){
       <div class="modal-body" id="companyLookupBody" style="padding:20px">
         <div class="hint">検索しています…</div>
       </div>
-      <div class="row end" style="padding:0 20px 20px"><button class="btn ghost" id="companyLookupClose">閉じる</button></div>
+      <div class="row end" style="padding:0 20px 20px"><button class="btn ghost" data-close id="companyLookupClose">閉じる</button></div>
     </div>`;
   bd.classList.add('show');
   document.getElementById('companyLookupClose').onclick=()=>bd.classList.remove('show');
@@ -3592,7 +3600,7 @@ function openNumberWidthModal(){
         <button class="btn ghost" id="numWidthFull" style="justify-content:flex-start">全角にする（例：１２３）</button>
         <button class="btn ghost" id="numWidthHalf" style="justify-content:flex-start">半角にする（例：123）</button>
       </div>
-      <div class="row end" style="padding:0 20px 20px"><button class="btn ghost" id="numWidthCancel">キャンセル</button></div>
+      <div class="row end" style="padding:0 20px 20px"><button class="btn ghost" data-close id="numWidthCancel">キャンセル</button></div>
     </div>`;
   bd.classList.add('show');
   document.getElementById('numWidthCancel').onclick=()=>bd.classList.remove('show');
@@ -3631,7 +3639,7 @@ function openAlphaWidthModal(){
         <button class="btn ghost" id="alphaWidthFull" style="justify-content:flex-start">全角にする（例：ＡＢＣ）</button>
         <button class="btn ghost" id="alphaWidthHalf" style="justify-content:flex-start">半角にする（例：ABC）</button>
       </div>
-      <div class="row end" style="padding:0 20px 20px"><button class="btn ghost" id="alphaWidthCancel">キャンセル</button></div>
+      <div class="row end" style="padding:0 20px 20px"><button class="btn ghost" data-close id="alphaWidthCancel">キャンセル</button></div>
     </div>`;
   bd.classList.add('show');
   document.getElementById('alphaWidthCancel').onclick=()=>bd.classList.remove('show');
@@ -3697,7 +3705,7 @@ function openConfirm(){
         </div>
       </div>
       <div class="modal-foot">
-        <button class="btn ghost" id="cancelC">修正に戻る</button>
+        <button class="btn ghost" data-close id="cancelC">修正に戻る</button>
         <button class="btn" id="doneC">${icon('checkCircle',15)} 完了してファイル出力</button>
       </div>
     </div>`;
@@ -4020,6 +4028,16 @@ const AuthGate = (() => {
 })();
 
 window.addEventListener('DOMContentLoaded', () => AuthGate.init());
+/* 小窓は Esc でも外側を押しても閉じる（全アプリ共通）。書きかけがあるときは、外側を押しても閉じない */
+(()=>{
+  const open=()=>document.querySelector('.modal-overlay:not(.hidden)')||document.querySelector('#backdrop.show');
+  const edited=(o)=>[...o.querySelectorAll('input,textarea')].some(e=>e.type!=='checkbox'&&e.type!=='radio'&&e.value!==e.defaultValue);
+  const close=(o)=>{ if(o.id==='modalOverlay'){ AuthGate.close(); return; } const b=o.querySelector('[data-close]'); if(b) b.click(); else if(o.onclose) o.onclose(); };
+  let down=null;
+  document.addEventListener('mousedown',e=>{ down=e.target; });
+  document.addEventListener('click',e=>{ const o=open(); if(o&&e.target===o&&down===o&&!edited(o)) close(o); });
+  document.addEventListener('keydown',e=>{ const o=e.key==='Escape'&&!e.isComposing&&open(); if(o) close(o); });
+})();
 /* ヘッダーのメールアドレスとログアウト（全アプリ共通）。Cloudflare Access の内側で開いたときだけ出す */
 fetch('/cdn-cgi/access/get-identity').then((r) => r.ok ? r.json() : null).then((j) => {
   if (!j || !j.email) return;
@@ -4040,7 +4058,7 @@ fetch('/cdn-cgi/access/get-identity').then((r) => r.ok ? r.json() : null).then((
     setTimeout(()=>toast('ライブラリの読み込みに失敗：'+miss.join(' / ')+'（ネット接続やCDNのブロックをご確認ください）', true), 400);
   }
 })();
-go({ history:1, templates:1, companyProfile:1, aiSettings:1 }[new URLSearchParams(location.search).get('tab')] ? new URLSearchParams(location.search).get('tab') : 'home');
+go(tabInUrl());
 </script>
 </body>
 </html>
